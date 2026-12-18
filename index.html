@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escolha o perfil</title>
-<meta name="description" content="Escolha um perfil e abra no Instagram.">
+<meta name="description" content="Escolha um perfil para abrir no Instagram ou fale pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
@@ -127,6 +127,7 @@
     color: var(--blue-stripe);
   }
   .handle { font-weight: 800; font-size: 1rem; overflow-wrap: anywhere; }
+  .badge.wa { background: #128c4a; }
   .arrow { flex: none; font-weight: 800; font-size: 1.25rem; color: var(--blue-stripe); }
 
   .stub {
@@ -175,11 +176,11 @@
       <polygon points="100,125 100,150 82,400 74,400" fill="#1d63c4" opacity=".45"/>
     </svg>
 
-    <p class="eyebrow">Siga no Instagram</p>
+    <p class="eyebrow">Perfis e contato</p>
     <h1><span>Escolha</span><span class="accent">o perfil</span></h1>
-    <p class="lead">Toque em uma opção para abrir no Instagram.</p>
+    <p class="lead">Toque em uma opção para abrir.</p>
 
-    <nav class="options" aria-label="Perfis do Instagram">
+    <nav class="options" aria-label="Perfis do Instagram e WhatsApp">
       <a class="option" id="perfil-1" href="https://www.instagram.com/alexandry.rhodriguez?lqvp=MW55MXE0M3Z2dWdpZQ==" target="_blank" rel="noopener noreferrer">
         <span class="badge" aria-hidden="true">1</span>
         <span class="text">
@@ -194,6 +195,22 @@
         <span class="text">
           <span class="label">Perfil 2</span>
           <span class="handle">@alexandry.rhodriguez</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="option" id="whatsapp" href="https://wa.me/558298005190?s=t" target="_blank" rel="noopener noreferrer">
+        <span class="badge wa" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+            <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="#ffffff"/>
+            <circle cx="8.5" cy="12" r="1.2" fill="#128c4a"/>
+            <circle cx="12" cy="12" r="1.2" fill="#128c4a"/>
+            <circle cx="15.5" cy="12" r="1.2" fill="#128c4a"/>
+          </svg>
+        </span>
+        <span class="text">
+          <span class="label">Contato</span>
+          <span class="handle">Chamar no WhatsApp</span>
         </span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
