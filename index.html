@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escolha o perfil</title>
+<meta name="description" content="Escolha um perfil e abra no Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #050d1c;
+    --navy: #0a1b38;
+    --navy-deep: #07142b;
+    --blue: #2b86f0;
+    --blue-stripe: #1d63c4;
+    --ice: #e9f1fc;
+    --white: #ffffff;
+    --ink: #0a1b38;
+    --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  img { max-width: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--white);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.45;
+    min-height: 100vh;
+    padding-block: 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ticket {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+  }
+
+  .main {
+    position: relative;
+    padding: 36px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .stripes {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .main > :not(.stripes) { position: relative; z-index: 1; }
+
+  .eyebrow {
+    margin: 0;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(2rem, 9.5vw, 2.9rem);
+    line-height: 1.02;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  h1 span { display: block; }
+  h1 .accent { color: var(--blue); }
+  .lead { margin: 0; font-size: 1.02rem; font-weight: 500; color: #cdd9ee; }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 12px 18px 12px 12px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .option:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, .35); }
+  .option:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .badge {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+  .label {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue-stripe);
+  }
+  .handle { font-weight: 800; font-size: 1rem; overflow-wrap: anywhere; }
+  .arrow { flex: none; font-weight: 800; font-size: 1.25rem; color: var(--blue-stripe); }
+
+  .stub {
+    position: relative;
+    background: var(--ice);
+    color: var(--ink);
+    padding: 22px 24px 24px;
+    text-align: center;
+    border-top: 2px dashed rgba(10, 27, 56, .3);
+  }
+  .stub::before,
+  .stub::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--page);
+  }
+  .stub::before { left: -12px; }
+  .stub::after { right: -12px; }
+  .stub p { margin: 0; }
+  .stub .kicker {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #4d5f7e;
+  }
+  .stub .note { margin-top: 4px; font-weight: 700; font-size: .95rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .option { transition: none; }
+    .option:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="ticket">
+  <div class="main">
+    <svg class="stripes" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="100,0 100,60 38,400 0,400" fill="#1d63c4" opacity=".55"/>
+      <polygon points="100,70 100,100 58,400 46,400" fill="#2b86f0" opacity=".6"/>
+      <polygon points="100,125 100,150 82,400 74,400" fill="#1d63c4" opacity=".45"/>
+    </svg>
+
+    <p class="eyebrow">Siga no Instagram</p>
+    <h1><span>Escolha</span><span class="accent">o perfil</span></h1>
+    <p class="lead">Toque em uma opção para abrir no Instagram.</p>
+
+    <nav class="options" aria-label="Perfis do Instagram">
+      <a class="option" id="perfil-1" href="https://www.instagram.com/alexandry.rhodriguez?lqvp=MW55MXE0M3Z2dWdpZQ==" target="_blank" rel="noopener noreferrer">
+        <span class="badge" aria-hidden="true">1</span>
+        <span class="text">
+          <span class="label">Perfil 1</span>
+          <span class="handle">@alexandry.rhodriguez</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="option" id="perfil-2" href="https://www.instagram.com/alexandry.rhodriguez?lqvp=MW55MXE0M3Z2dWdpZQ==" target="_blank" rel="noopener noreferrer">
+        <span class="badge" aria-hidden="true">2</span>
+        <span class="text">
+          <span class="label">Perfil 2</span>
+          <span class="handle">@alexandry.rhodriguez</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="stub">
+    <p class="kicker">Acesso rápido</p>
+    <p class="note">Os links abrem em uma nova aba.</p>
+  </div>
+</main>
+
+</body>
+</html>
